@@ -1,0 +1,1 @@
+export { UsedCarPage } from "./ui/UsedCarPage";
