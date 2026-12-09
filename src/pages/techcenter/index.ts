@@ -1,0 +1,1 @@
+export { TechcenterPage } from "./ui/TechcenterPage";

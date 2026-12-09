@@ -1,0 +1,1 @@
+export { TrimList } from "./ui/TrimList";
