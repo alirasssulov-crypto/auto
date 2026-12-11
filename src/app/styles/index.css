@@ -10,3 +10,6 @@
 }
 
 body { @apply bg-slate-50 text-ink antialiased; }
+
+html { scroll-behavior: smooth; }
+::selection { background: var(--color-brand); color: #fff; }

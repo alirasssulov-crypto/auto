@@ -7,4 +7,5 @@ export type Car = {
   credit: number;
   image: string;
   tags: string[];
+  fit?: "contain" | "cover"; // cover — для широких фото, contain — для PNG без фона
 };
