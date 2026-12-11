@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/shared/ui/Button";
 import { cn } from "@/shared/lib/cn";
+import { useModal } from "@/features/modal";
 
 const rub = (n: number) => Math.round(n).toLocaleString("ru-RU") + " ₽";
 
@@ -18,11 +19,16 @@ const Toggle = ({ on, onChange }: { on: boolean; onChange: () => void }) => (
     onClick={onChange}
     className={cn("relative h-6 w-11 shrink-0 rounded-full transition", on ? "bg-brand" : "bg-slate-300")}
   >
-    <motion.span layout className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white", on ? "right-0.5" : "left-0.5")} />
+    <motion.span
+      layout
+      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow", on ? "right-0.5" : "left-0.5")}
+    />
   </button>
 );
 
 export const CreditCalc = ({ basePrice }: { basePrice: number }) => {
+  const open = useModal((s) => s.open);
   const [active, setActive] = useState<string[]>(["credit"]);
   const [down, setDown] = useState(0);
   const [months, setMonths] = useState(60);
@@ -51,30 +57,72 @@ export const CreditCalc = ({ basePrice }: { basePrice: number }) => {
             <Toggle on={active.includes(d.id)} onChange={() => toggle(d.id)} />
           </div>
         ))}
+
         <label className="block text-sm">
-          <span className="flex justify-between font-semibold">Первоначальный взнос <b>{rub(down)}</b></span>
-          <input type="range" min={0} max={basePrice * 0.5} step={10000} value={down}
-            onChange={(e) => setDown(+e.target.value)} className="mt-2 w-full accent-[var(--color-brand)]" />
+          <span className="flex justify-between font-semibold">
+            Первоначальный взнос <b>{rub(down)}</b>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={Math.round(basePrice * 0.5)}
+            step={10000}
+            value={down}
+            onChange={(e) => setDown(+e.target.value)}
+            className="mt-2 w-full accent-[var(--color-brand)]"
+          />
         </label>
+
         <label className="block text-sm">
-          <span className="flex justify-between font-semibold">Срок кредита <b>{months} мес.</b></span>
-          <input type="range" min={12} max={84} step={6} value={months}
-            onChange={(e) => setMonths(+e.target.value)} className="mt-2 w-full accent-[var(--color-brand)]" />
+          <span className="flex justify-between font-semibold">
+            Срок кредита <b>{months} мес.</b>
+          </span>
+          <input
+            type="range"
+            min={12}
+            max={84}
+            step={6}
+            value={months}
+            onChange={(e) => setMonths(+e.target.value)}
+            className="mt-2 w-full accent-[var(--color-brand)]"
+          />
         </label>
       </div>
 
       <div className="flex flex-col justify-between rounded-xl bg-slate-50 p-5">
         <div>
           <p className="text-sm text-muted">Цена с учётом выгоды</p>
-          <motion.p key={total} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-2xl font-extrabold">
+          <motion.p
+            key={total}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-2xl font-extrabold"
+          >
             {rub(total)}
           </motion.p>
+
           <p className="mt-3 text-sm text-muted">Платёж в месяц</p>
-          <motion.p key={Math.round(monthly)} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="text-xl font-bold text-brand">
+          <motion.p
+            key={Math.round(monthly)}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-xl font-bold text-brand"
+          >
             от {rub(monthly)}
           </motion.p>
         </div>
-        <Button className="mt-5 w-full">Оформить кредит</Button>
+
+        <Button
+          className="mt-5 w-full"
+          onClick={() =>
+            open("credit", {
+              title: "Кредит на авто",
+              price: `${rub(total)} · от ${rub(monthly)}/мес`,
+            })
+          }
+        >
+          Оформить кредит
+        </Button>
       </div>
     </div>
   );
