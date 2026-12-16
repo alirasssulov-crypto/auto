@@ -1,0 +1,33 @@
+/* Тёмная тема: переопределяем цвета, которые использует проект. Включается атрибутом data-theme="dark" на <html>. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-line: #2b2f36;
+  --color-muted: #9aa1ad;
+}
+html[data-theme="dark"] body { background: #0e0f12; color: #eceef2; }
+
+html[data-theme="dark"] .bg-white { background-color: #16181d; }
+html[data-theme="dark"] .bg-white\/95 { background-color: rgb(22 24 29 / 0.95); }
+html[data-theme="dark"] .bg-white\/90 { background-color: rgb(22 24 29 / 0.9); }
+html[data-theme="dark"] .bg-white\/80 { background-color: rgb(22 24 29 / 0.8); }
+html[data-theme="dark"] .bg-slate-50 { background-color: #1c1f26; }
+html[data-theme="dark"] .bg-slate-100 { background-color: #20242b; }
+html[data-theme="dark"] .bg-slate-200 { background-color: #2a2f37; }
+html[data-theme="dark"] .bg-slate-300 { background-color: #3a404a; }
+html[data-theme="dark"] .bg-red-50 { background-color: #2a1416; }
+html[data-theme="dark"] .hover\:bg-white:hover,
+html[data-theme="dark"] .hover\:bg-slate-50:hover { background-color: #20242b; }
+html[data-theme="dark"] .border-slate-300 { border-color: #3a404a; }
+html[data-theme="dark"] .text-ink,
+html[data-theme="dark"] .hover\:text-ink:hover { color: #eceef2; }
+html[data-theme="dark"] .from-slate-100 { --tw-gradient-from: #20242b; }
+html[data-theme="dark"] .to-slate-200 { --tw-gradient-to: #2a2f37; }
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { color: #eceef2; }
+html[data-theme="dark"] ::placeholder { color: #6b7280; }
+/* жёлтый баннер остаётся светлым, значит текст на нём тёмный */
+html[data-theme="dark"] .from-yellow-400.text-ink { color: #1c1d21; }
+/* логотип — картинка со светлым фоном */
+html[data-theme="dark"] img[alt="ABC AUTO"] { border-radius: 6px; }

@@ -8,6 +8,7 @@ import { useModal } from "@/features/modal";
 import { PageHero } from "@/widgets/page-hero";
 import { Partners } from "@/widgets/partners";
 import { Trust } from "@/widgets/trust";
+import { InsuranceCalc } from "@/widgets/insurance-calc";
 
 const tariffs = [
   { title: "Доступное КАСКО", items: ["Угон и ущерб", "Франшиза от 15 000 ₽", "Оплата в рассрочку"] },
@@ -53,11 +54,15 @@ export const InsurancePage = () => {
                   <h3 className="text-lg font-bold">{x.t}</h3>
                   <p className="text-sm text-muted">Рассчитать стоимость</p>
                 </div>
-                <Button onClick={() => open("offer", { title: x.t })}>Рассчитать</Button>
+                <Button onClick={() => open("insurance-calc", { insurance: x.t === "ОСАГО" ? "osago" : "kasko" })}>Рассчитать</Button>
               </motion.div>
             </StaggerItem>
           ))}
         </Stagger>
+      </Section>
+
+      <Section title="Калькулятор страховки">
+        <InsuranceCalc onApply={(p) => open("offer", p)} />
       </Section>
 
       <Section title="Оформить ОСАГО легко и удобно">

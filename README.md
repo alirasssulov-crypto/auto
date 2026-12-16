@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# ABC AUTO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сайт автосалона: новые и подержанные автомобили, кредит, страхование, авто для такси, блог и подборки.
+React 19 + TypeScript + Vite 8 + Tailwind 4, архитектура **FSD** (Feature-Sliced Design).
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev         # разработка
+npm run lint        # ESLint
+npm run typecheck   # проверка типов
+npm test            # тесты расчётов (Vitest)
+npm run build       # production-сборка
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Архитектура
 
 ```
+src/
+├─ app/        запуск, роутер (ленивые страницы), layout, провайдеры, стили
+├─ pages/      24 страницы (home, catalog, model, taxi, insurance, credit, ...)
+├─ widgets/    крупные блоки: header, footer, credit-calc, taxi-calc, insurance-calc, lead-form, ...
+├─ features/   действия пользователя: modal, favorites, compare, ...
+├─ entities/   car, taxi-car, ... (данные и карточки)
+└─ shared/     ui-кит, конфиг маршрутов, утилиты, ассеты
+```
+
+Правило: слой импортирует только слои ниже себя.
+
+## Калькуляторы
+
+Везде, где была кнопка «Рассчитать», теперь открывается настоящий калькулятор:
+
+| Где | Что считает | Файл с формулами |
+|---|---|---|
+| Карточка такси, страница такси | Стоимость авто для такси (рассрочка 0%, госпрограмма, кредит) и доход водителя | `widgets/taxi-calc/model/calc.ts` |
+| Окно «Рассчитать кредит» (карточки авто, подбор, комплектации, Camry) | Платёж по кредиту на выбранную машину | `widgets/credit-calc` |
+| Страница страхования | ОСАГО и КАСКО | `widgets/insurance-calc/model/insurance.ts` |
+
+Программы, ставки и коэффициенты страховки в этих файлах **ориентировочные**.
+Перед запуском замените их условиями банков и страховых компаний (или подключите их API).
+Формулы покрыты тестами (`*.test.ts`).
+
+## Языки и тема
+
+- **Языки**: кнопка в шапке по кругу переключает **RU → EN → TJ**, на ней видна текущая буква. Выбор запоминается.
+  Словарь лежит в `src/shared/i18n/dictionary.ts` в виде строк `[русская фраза, English, Тоҷикӣ]`.
+  В компонентах текст оборачивается в `t("Русская фраза")` (хук `useT`). Фраза без перевода показывается по-русски.
+  Тест проверяет, что все `t("…")` из кода есть в словаре и переводы не пустые.
+  **Переведены**: шапка, меню, поиск, подвал, окна заявок, формы, вход, карточки авто, калькуляторы, заголовки секций и баннеров.
+  Длинные тексты страниц пока только на русском: добавьте их в словарь и оберните в `t()`.
+  Таджикские переводы стоит показать носителю языка.
+- **Светлая и тёмная тема**: кнопка с солнцем или луной в шапке. По умолчанию берётся тема системы, выбор запоминается.
+  Цвета тёмной темы переопределены в `src/app/styles/dark.css`, страницы переписывать не пришлось.
+  Атрибут `data-theme` ставится ещё до загрузки React (скрипт в `index.html`), поэтому страница не мигает.
+
+## Что сделано для качества
+
+- **Ленивая загрузка страниц**: каждая страница собирается в отдельный файл и грузится при первом заходе.
+- **Обработка ошибок**: `errorElement` на уровне маршрута, шапка и подвал остаются при сбое страницы.
+- **Заголовки вкладок** из `handle.title` маршрутов, `lang="ru"`, `description`.
+- **Тесты** формул калькуляторов (Vitest).
+- **CI** (GitHub Actions): lint, typecheck, тесты, build.
+- **Оптимизация картинок**: тяжёлые изображения (до 11 МБ) уменьшены до 1920 px, общий вес картинок упал с 64 МБ до 7 МБ.
+
+## Что бы я добавил дальше
+
+1. **Бэкенд для заявок**: сейчас формы только показывают «спасибо». Нужен API (Node + PostgreSQL), валидация на сервере, защита от спама (капча, лимиты), уведомление менеджеру в Telegram или на почту.
+2. **Данные из API вместо файлов**: каталог, цены и условия кредита из базы, кэширование запросов (TanStack Query).
+3. **Единый форматтер валюты** в `shared/lib` вместо копий `rub()` в нескольких файлах.
+4. **Тесты интерфейса** (Testing Library) для модальных окон и форм, e2e-тесты (Playwright) для пути «выбрал авто → рассчитал → оставил заявку».
+5. **Аналитика целей** (Яндекс Метрика): клики по «Рассчитать», отправка заявок.
+6. **Адаптивные картинки**: WebP/AVIF и `srcset`, `loading="lazy"` везде.
+7. **Доступность**: ловушка фокуса в модальных окнах, проверка контраста, навигация с клавиатуры.
+8. **SEO**: серверный рендеринг или предрендер страниц (Next.js или Vite SSG), `sitemap.xml`, микроразметка для автомобилей.
+9. **Мониторинг ошибок** (Sentry) и `React.lazy` для тяжёлых модальных окон.

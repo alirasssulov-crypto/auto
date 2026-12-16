@@ -5,8 +5,10 @@ import { ROUTES, usedCarPath } from "@/shared/config/routes";
 import { cars } from "@/entities/car";
 import { usedCars } from "@/entities/used-car";
 import { taxiCars } from "@/entities/taxi-car";
+import { useT } from "@/shared/i18n";
 
 export const SearchPanel = ({ onClose }: { onClose: () => void }) => {
+  const { t } = useT();
   const [q, setQ] = useState("");
 
   const all = useMemo(
@@ -26,7 +28,7 @@ export const SearchPanel = ({ onClose }: { onClose: () => void }) => {
     >
       <div className="mx-auto max-w-[1200px] px-4 py-4">
         <input
-          autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск по автомобилям…"
+          autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Поиск по автомобилям…")}
           className="h-12 w-full rounded-lg border border-line px-4 outline-none focus:border-brand"
         />
         {q && (
@@ -34,10 +36,10 @@ export const SearchPanel = ({ onClose }: { onClose: () => void }) => {
             {res.length ? res.map((r) => (
               <li key={r.id}>
                 <Link to={r.to} onClick={onClose} className="flex justify-between py-2.5 text-sm hover:text-brand">
-                  <span>{r.title}</span><span className="text-muted">{r.tag}</span>
+                  <span>{r.title}</span><span className="text-muted">{t(r.tag)}</span>
                 </Link>
               </li>
-            )) : <li className="py-3 text-sm text-muted">Ничего не найдено</li>}
+            )) : <li className="py-3 text-sm text-muted">{t("Ничего не найдено")}</li>}
           </ul>
         )}
       </div>

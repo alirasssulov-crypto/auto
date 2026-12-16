@@ -5,7 +5,7 @@ import { Reveal, Stagger, StaggerItem } from "@/shared/ui/Reveal";
 import { TaxiCard, taxiCars } from "@/entities/taxi-car";
 import { useModal } from "@/features/modal";
 import { PageHero } from "@/widgets/page-hero";
-import { CreditCalc } from "@/widgets/credit-calc";
+import { TaxiCalc } from "@/widgets/taxi-calc";
 import { Partners } from "@/widgets/partners";
 
 const income = [
@@ -59,7 +59,7 @@ export const TaxiPage = () => {
                   </div>
                 ))}
               </dl>
-              <Button className="mt-4" onClick={() => open("credit")}>
+              <Button className="mt-4" onClick={() => open("taxi-calc", { tab: "income" })}>
                 Рассчитать доход
               </Button>
             </div>
@@ -67,8 +67,8 @@ export const TaxiPage = () => {
         </Reveal>
       </section>
 
-      <Section title="Кредитный калькулятор">
-        <CreditCalc basePrice={1100000} />
+      <Section title="Калькулятор: сколько стоит авто для такси">
+        <TaxiCalc onApply={(p) => open("offer", p)} />
       </Section>
 
       <Partners />

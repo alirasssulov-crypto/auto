@@ -16,6 +16,7 @@ const Row = ({ t }: { t: Trim }) => {
     title,
     image: img.blackCamry,
     price: rub(t.price),
+    basePrice: t.price,
     lines: [`${t.year} год`, `Мощность ${t.power}`, `Привод: ${t.drive}`, `Кредит от ${rub(t.credit)}/мес`],
   };
 

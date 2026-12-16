@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./dark.css";
 
 @theme {
   --color-brand: #d6191e;

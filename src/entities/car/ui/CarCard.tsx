@@ -5,19 +5,22 @@ import { modelPath } from "@/shared/config/routes";
 import { Button } from "@/shared/ui/Button";
 import { FavoriteButton } from "@/features/favorites";
 import { useModal } from "@/features/modal";
+import { useT } from "@/shared/i18n";
 
 const rub = (n: number) => n.toLocaleString("ru-RU") + " ₽";
 
 export const CarCard = ({ car }: { car: Car }) => {
   const open = useModal((s) => s.open);
+  const { t } = useT();
   const isCamry = car.name.includes("Camry");
 
   const payload = {
     title: `${car.name} ${car.trim}`,
     image: car.image,
     fit: car.fit,
-    price: `от ${rub(car.price)}`,
-    lines: [...car.tags, `Кредит от ${rub(car.credit)}/мес`, "Гарантия 3 года", "Бесплатная диагностика при покупке"],
+    basePrice: car.price,
+    price: `${t("от")} ${rub(car.price)}`,
+    lines: [...car.tags, `${t("Кредит от")} ${rub(car.credit)}/${t("мес")}`, t("Гарантия 3 года"), t("Бесплатная диагностика при покупке")],
     href: isCamry ? modelPath("toyota-camry") : undefined,
   };
 
@@ -32,8 +35,8 @@ export const CarCard = ({ car }: { car: Car }) => {
       <h3 className="pr-10 text-base font-bold">{car.name}</h3>
       <p className="text-sm text-muted">{car.trim}</p>
       <div className="mt-2 flex flex-wrap gap-1">
-        {car.tags.map((t) => (
-          <span key={t} className="rounded bg-brand px-2 py-0.5 text-[11px] font-medium text-white">{t}</span>
+        {car.tags.map((tag) => (
+          <span key={tag} className="rounded bg-brand px-2 py-0.5 text-[11px] font-medium text-white">{tag}</span>
         ))}
       </div>
 
@@ -46,17 +49,17 @@ export const CarCard = ({ car }: { car: Car }) => {
         />
       </div>
 
-      <p className="text-lg font-bold">от {rub(car.price)}</p>
-      <p className="mb-4 text-xs text-muted">Кредит от {rub(car.credit)}/мес</p>
+      <p className="text-lg font-bold">{t("от")} {rub(car.price)}</p>
+      <p className="mb-4 text-xs text-muted">{t("Кредит от")} {rub(car.credit)}/{t("мес")}</p>
 
       <div className="mt-auto grid grid-cols-2 gap-2">
-        <Button onClick={() => open("book", payload)}>Купить</Button>
+        <Button onClick={() => open("book", payload)}>{t("Купить")}</Button>
         {isCamry ? (
           <Link to={modelPath("toyota-camry")}>
-            <Button variant="dark" className="w-full">Подробнее</Button>
+            <Button variant="dark" className="w-full">{t("Подробнее")}</Button>
           </Link>
         ) : (
-          <Button variant="dark" onClick={() => open("details", payload)}>Подробнее</Button>
+          <Button variant="dark" onClick={() => open("details", payload)}>{t("Подробнее")}</Button>
         )}
       </div>
     </motion.article>

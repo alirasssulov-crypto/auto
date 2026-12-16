@@ -33,7 +33,7 @@ export const SelectPage = ({ kind }: { kind: "new" | "used" }) => {
         <h2 className="mb-4 mt-8 text-center text-lg font-bold">Автомобили Toyota Corolla 2020 года до 1 500 000 ₽</h2>
         <div className="space-y-3">
           {list.slice(0, count).map((c) => (
-            <CarRow key={c.id} car={c} onBuy={() => open("book")} onCredit={() => open("credit")} />
+            <CarRow key={c.id} car={c} onBuy={() => open("book")} onCredit={() => open("credit", { title: `${c.name} ${c.trim}`, image: c.image, basePrice: c.price })} />
           ))}
           {!list.length && <p className="py-10 text-center text-muted">Нет авто по этим параметрам</p>}
         </div>

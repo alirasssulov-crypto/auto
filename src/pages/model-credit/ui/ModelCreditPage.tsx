@@ -7,6 +7,7 @@ import { CreditCalc } from "@/widgets/credit-calc";
 import { Partners } from "@/widgets/partners";
 import { CompetitorBanner } from "@/widgets/competitor-banner";
 import { Trust } from "@/widgets/trust";
+import { useModal } from "@/features/modal";
 import { Reviews } from "@/widgets/reviews";
 
 const stats = programs[0].stats;
@@ -24,8 +25,11 @@ export const ModelCreditPage = () => (
       ]}
       image={img.blackCamry}
       tone="dark"
-      formTitle="Рассчитайте кредит на Camry"
-      cta="Рассчитать"
+      calc={{
+        title: "Рассчитайте кредит на Camry",
+        text: "Выберите взнос и срок, платёж посчитается сразу",
+        onClick: () => useModal.getState().open("credit", { title: "Toyota Camry", image: img.blackCamry, basePrice: 1915000 }),
+      }}
     />
 
     <Section title="Преимущества программы">
