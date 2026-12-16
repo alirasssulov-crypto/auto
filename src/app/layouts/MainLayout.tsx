@@ -4,8 +4,10 @@ import { Header } from "@/widgets/header";
 import { Footer } from "@/widgets/footer";
 import { ModalHost } from "@/features/modal";
 import { ScrollProgress } from "@/shared/ui/ScrollProgress";
+import { useRouteTitle } from "./useRouteTitle";
 
 export const MainLayout = () => {
+  useRouteTitle();
   const outlet = useOutlet();
   const { pathname } = useLocation();
 
